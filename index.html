@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6a11cb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="KodeHarga">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Aplikasi penerjemah kode harga dari huruf ke angka">
+    <title>Penerjemah Kode Harga</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Install Prompt -->
+    <div id="installPrompt" class="install-prompt">
+        <div class="install-content">
+            <i class="fas fa-download install-icon"></i>
+            <h3>Instal Aplikasi</h3>
+            <p>Instal aplikasi untuk akses lebih cepat di home screen</p>
+            <div class="install-buttons">
+                <button id="installCancel" class="install-btn cancel">Nanti</button>
+                <button id="installConfirm" class="install-btn confirm">Instal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offline Indicator -->
+    <div id="offlineIndicator" class="offline-indicator">
+        <i class="fas fa-wifi-slash"></i> Anda sedang offline
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <button id="menuBtn" class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-text">
+                    <h1><i class="fas fa-code"></i> KodeHarga</h1>
+                    <p class="subtitle">Terjemahkan kode harga</p>
+                </div>
+                <button id="installBtn" class="install-btn-header" title="Instal Aplikasi">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar Menu -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-cog"></i> Menu</h3>
+                <button id="closeMenu" class="close-menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item active" data-section="main"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="#" class="menu-item" data-section="guide"><i class="fas fa-book"></i> Panduan</a></li>
+                <li><a href="#" class="menu-item" data-section="history"><i class="fas fa-history"></i> Riwayat</a></li>
+                <li><a href="#" class="menu-item" data-section="settings"><i class="fas fa-sliders-h"></i> Pengaturan</a></li>
+                <li><a href="#" class="menu-item" data-section="about"><i class="fas fa-info-circle"></i> Tentang</a></li>
+            </ul>
+        </nav>
+
+        <!-- Overlay for sidebar -->
+        <div id="overlay" class="overlay"></div>
+
+        <!-- Main Content Sections -->
+        <main>
+            <!-- Main Section -->
+            <section id="mainSection" class="content-section active">
+                <div class="app-card">
+                    <div class="input-section">
+                        <label for="kodeInput">
+                            <i class="fas fa-keyboard"></i> Masukkan Kode:
+                        </label>
+                        <div class="input-group">
+                            <input type="text" id="kodeInput" placeholder="Contoh: TKYS" 
+                                   autocomplete="off" autocapitalize="characters">
+                            <button id="clearBtn" class="btn-clear" title="Hapus">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="input-actions">
+                            <button id="translateBtn" class="btn-primary">
+                                <i class="fas fa-language"></i> Terjemahkan
+                            </button>
+                            <button id="copyBtn" class="btn-secondary" disabled>
+                                <i class="far fa-copy"></i> Salin
+                            </button>
+                            <button id="speakBtn" class="btn-secondary" disabled>
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <div class="result-header">
+                            <h3><i class="fas fa-result"></i> Hasil:</h3>
+                            <button id="saveBtn" class="btn-small" disabled>
+                                <i class="far fa-save"></i> Simpan
+                            </button>
+                        </div>
+                        <div class="result-box">
+                            <div id="resultText" class="result-text">-</div>
+                            <div class="result-info">
+                                <span id="charCount">0 huruf</span>
+                                <span id="digitCount">0 angka</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3><i class="fas fa-bolt"></i> Cepat:</h3>
+                        <div class="quick-buttons">
+                            <button class="quick-btn" data-code="TKYS">TKYS</button>
+                            <button class="quick-btn" data-code="AFRL">AFRL</button>
+                            <button class="quick-btn" data-code="PEN">PEN</button>
+                            <button class="quick-btn" data-code="TSYAFRIL">TSYAFRIL</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guide Section -->
+            <section id="guideSection" class="content-section">
+                <div class="app-card">
+                    <h2><i class="fas fa-book"></i> Panduan Lengkap</h2>
+                    <div class="guide-content">
+                        <div class="legend-grid-full" id="legendGrid">
+                            <!-- Legend items diisi oleh JavaScript -->
+                        </div>
+                        
+                        <div class="guide-tips">
+                            <h3><i class="fas fa-lightbulb"></i> Tips Penggunaan:</h3>
+                            <ul>
+                                <li>Masukkan huruf kapital atau kecil</li>
+                                <li>Tekan Enter untuk menerjemahkan</li>
+                                <li>Sentuh tombol cepat untuk contoh</li>
+                                <li>Simpan hasil untuk riwayat</li>
+                            </ul>
+                        </div>
+
+                        <div class="guide-examples">
+                            <h3><i class="fas fa-list-ol"></i> Contoh Lainnya:</h3>
+                            <div class="examples-table">
+                                <div class="example-row">
+                                    <span class="example-code">T</span>
+                                    <span class="example-arrow">→</span>
+                                    <span class="example-result">1</span>
+                                </div>
+                                <div class="example-row">
+                                    <span class="example-code">KK</span>
+                                    <span class="example-arrow">→</span>
+                                    <span class="example-result">22</span>
+                                </div>
+                                <div class="example-row">
+                                    <span class="example-code">YES</span>
+                                    <span class="example-arrow">→</span>
+                                    <span class="example-result">453</span>
+                                </div>
+                                <div class="example-row">
+                                    <span class="example-code">PINE</span>
+                                    <span class="example-arrow">→</span>
+                                    <span class="example-result">0800</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="historySection" class="content-section">
+                <div class="app-card">
+                    <h2><i class="fas fa-history"></i> Riwayat Terjemahan</h2>
+                    <div class="history-controls">
+                        <button id="clearHistory" class="btn-danger">
+                            <i class="fas fa-trash"></i> Hapus Semua
+                        </button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-history">
+                            <i class="fas fa-history fa-3x"></i>
+                            <p>Belum ada riwayat</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section">
+                <div class="app-card">
+                    <h2><i class="fas fa-sliders-h"></i> Pengaturan</h2>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4><i class="fas fa-bell"></i> Notifikasi</h4>
+                                <p>Tampilkan notifikasi sukses</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notifToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4><i class="fas fa-volume-up"></i> Suara</h4>
+                                <p>Bunyikan suara saat menyalin</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="soundToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4><i class="fas fa-save"></i> Simpan Otomatis</h4>
+                                <p>Simpan setiap terjemahan ke riwayat</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="autoSaveToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4><i class="fas fa-moon"></i> Mode Gelap</h4>
+                                <p>Tampilkan dengan tema gelap</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-actions">
+                        <button id="resetSettings" class="btn-danger">
+                            <i class="fas fa-redo"></i> Reset Pengaturan
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="aboutSection" class="content-section">
+                <div class="app-card">
+                    <div class="about-content">
+                        <div class="about-header">
+                            <i class="fas fa-code fa-3x about-icon"></i>
+                            <h2>KodeHarga</h2>
+                            <p class="version">Versi 1.0.0</p>
+                        </div>
+                        
+                        <div class="about-info">
+                            <p>Aplikasi untuk menerjemahkan kode harga dari huruf ke angka.</p>
+                            
+                            <div class="about-features">
+                                <h4><i class="fas fa-star"></i> Fitur:</h4>
+                                <ul>
+                                    <li>Terjemahan instan</li>
+                                    <li>Penyimpanan riwayat</li>
+                                    <li>Dapat diinstal di handphone</li>
+                                    <li>Bisa digunakan offline</li>
+                                    <li>Notifikasi dan suara</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="about-contact">
+                                <h4><i class="fas fa-envelope"></i> Kontak:</h4>
+                                <p>Untuk saran dan masukan, hubungi developer.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="about-footer">
+                            <p>© 2024 KodeHarga App. Dibuat dengan <i class="fas fa-heart"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-section="main">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="#" class="nav-item" data-section="guide">
+                <i class="fas fa-book"></i>
+                <span>Panduan</span>
+            </a>
+            <a href="#" class="nav-item" data-section="history">
+                <i class="fas fa-history"></i>
+                <span>Riwayat</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="pwa.js"></script>
+</body>
+</html>
